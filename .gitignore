@@ -1,0 +1,12 @@
+# Ignore everything by default
+*
+
+# Keep the requested files visible to Git
+!README.md
+!README
+!main.py
+!main
+!controller.py
+!controller
+!.gitignore
+!requirements.txt
