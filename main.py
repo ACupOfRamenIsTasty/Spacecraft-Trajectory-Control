@@ -5,7 +5,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from controller import compute_control_action
 
-VIEW_PLOT = True
+VIEW_PLOT = False
 
 # physics constants
 G = 6.6743e-20 # km^3 / (kg s^2)
@@ -14,7 +14,7 @@ M_M = 7.348e22 # Moon mass (kg)
 D_EM = 384400.0 # Earth-Moon distance (km)
 R_E = 6371.0 # Earth radius (km)
 R_M = 1737.1 # Moon radius (km)
-OMEGA_M = np.sqrt(G * (M_E + M_M) / D_EM**3)
+OMEGA_M = np.sqrt(G * (M_E + M_M) / D_EM**3) # Orbital angular velocity
 physics_constants = dict(((k, eval(k)) for k in ('G', 'M_E', 'M_M', 'D_EM', 'R_E', 'R_M', 'OMEGA_M')))
 
 # initial conditions [min, max]
@@ -22,6 +22,10 @@ parking_orbit_lims = [R_E + 400.0, R_E + 600.0]
 theta0_lims = [np.radians(-140), np.radians(-110)]
 v0_mag_lims = [9.0, 12.0]
 
+# use the following for debugging a specific test case
+# for parking_orbit in [6971.0]:
+#    for theta0 in [-2.0943951023931953]:
+#        for v0_mag in [12.0]:
 for parking_orbit in np.linspace(parking_orbit_lims[0], parking_orbit_lims[1], 4):
     for theta0 in np.linspace(theta0_lims[0], theta0_lims[1], 4):
         for v0_mag in np.linspace(v0_mag_lims[0], v0_mag_lims[1], 4):
